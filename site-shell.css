@@ -1,7 +1,7 @@
 /* Shared page shell: paints the theme background before the page script runs,
    and fades pages in and out so navigation between pages feels continuous. */
-html { background: #0D0E12; }
-html[data-theme="light"] { background: #F8F9FA; }
+html { background: #E9EBEC; }
+html[data-theme="dark"] { background: #1B1E20; }
 
 /* The site header stays at the top while the page scrolls. The header asks to be
    sticky, but it sits in a wrapper exactly its own height, so the wrapper sticks

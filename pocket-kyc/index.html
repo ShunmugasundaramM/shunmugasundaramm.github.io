@@ -418,7 +418,7 @@
       </div>
       <div style="border-top:2px solid rgba(255,255,255,0.5); padding-top:24px;">
         <div style="font-weight:800; font-size:44px; line-height:1.05; letter-spacing:-0.03em;">23 → 10 screens</div>
-        <p style="margin:14px 0 0; font-size:16px; line-height:1.6; color:#FFFFFF;">Duplicated proofs were removed and single-field screens merged, leaving five named steps.</p>
+        <p style="margin:14px 0 0; font-size:16px; line-height:1.6; color:#FFFFFF;">Repeat proof screens were removed and single-field screens merged, leaving five named steps.</p>
       </div>
       <div style="border-top:2px solid rgba(255,255,255,0.5); padding-top:24px;">
         <div style="font-weight:800; font-size:44px; line-height:1.05; letter-spacing:-0.03em;">Visit → IPV</div>
@@ -492,7 +492,7 @@ const V2 = [
   ['Step 3 · Bank account', 'Bank account details', 'IFSC code resolves the bank and branch and shows them back, so the customer can check before committing the account number.'],
   ['Step 4 · IPV', 'In-person verification', 'A code written on paper and held up to the camera. This is the screen that removed the branch visit.'],
   ['Step 4 · IPV', 'Confirm or retake', 'The captured frame sits beside the sample pose, with redo next to confirm so a bad photo is not a dead end.'],
-  ['Step 5 · Documents', 'Upload required documents', 'PAN card, address proof, signature and statement gathered in one place, then straight into eSign.'],
+  ['Step 5 · Documents', 'Upload required documents', 'Four uploads on one screen, then straight into eSign. Address proof stayed a manual upload even though DigiLocker supplies the address, so it is the next step to remove.'],
   ['Done', 'Application complete', 'One confirmation that says what happens next and where the login credentials arrive.']
 ];
 
@@ -734,7 +734,7 @@ class Component extends DCLogic {
       ].map(r => Object.assign({ band: r.color === '#14161A' ? 'transparent' : '#E7F5EC' }, r))),
       research: [
         { n: '01', title: 'Verification happens inline', body: 'Nothing is queued for a back office. The customer sees a confirmed result before moving on, so trust builds step by step.' },
-        { n: '02', title: 'One fact, one source', body: 'Name and date of birth come from PAN, address from DigiLocker. Neither is asked for again in another form.' },
+        { n: '02', title: 'One fact, one source', body: 'Name and date of birth come from PAN, address from DigiLocker. Neither has to be typed again.' },
         { n: '03', title: 'Progress is always visible', body: 'A persistent stepper shows what is left, and a saved application resumes at the exact step it was left on.' },
         { n: '04', title: 'Signing never leaves the browser', body: 'Aadhaar-based eSign replaces print, sign and scan entirely, which is what removes the courier and the waiting days.' }
       ],
@@ -743,7 +743,7 @@ class Component extends DCLogic {
         { n: '02', title: 'Add your KYC details', count: '4 screens', body: 'DigiLocker consent first, then the fetched details for review, then the declarations only the customer can make.', tags: ['DigiLocker', 'Prefilled'] },
         { n: '03', title: 'Bank account details', count: '1 screen', body: 'IFSC code resolves the branch and prints it back on the screen before the account number is confirmed.', tags: ['Bank'] },
         { n: '04', title: 'IPV', count: '2 screens', body: 'A code on paper, held to the camera, captured and confirmed. This replaces the in-person visit outright.', tags: ['Live capture', 'Retake'] },
-        { n: '05', title: 'Upload your documents', count: '2 screens', body: 'The four documents SEBI still requires, collected once, then eSign closes the application.', tags: ['Digio', 'NSDL eSign'] }
+        { n: '05', title: 'Upload your documents', count: '2 screens', body: 'The remaining uploads share one screen, then eSign closes the application.', tags: ['Digio', 'NSDL eSign'] }
       ]
     };
   }
