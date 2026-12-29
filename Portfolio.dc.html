@@ -14,17 +14,17 @@
 <link rel="icon" href="brand/favicon-32.png">
 <link rel="apple-touch-icon" href="brand/favicon-180.png">
 <meta name="description" content="Senior UI/UX Designer in Bengaluru with 8 years in design. Case studies in stock broking, account opening, corporate insurance and B2B SaaS.">
-<meta name="theme-color" content="#E9EBEC">
+<meta name="theme-color" content="#0B0B0C">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..100,400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..800&display=swap" rel="stylesheet">
 <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
 <link rel="stylesheet" href="home.css">
-<script src="cut-board.js"></script>
+<script src="slices.js"></script>
 <script src="pf-data.js"></script>
 <style>@keyframes pf-up{from{transform:translateY(0)}to{transform:translateY(-50%)}}@keyframes pf-down{from{transform:translateY(-50%)}to{transform:translateY(0)}}@media (prefers-reduced-motion: reduce){[data-wall] *{animation:none!important}}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{margin:0;background:var(--pf-bg);color:var(--pf-ink);font-family:'Anek Latin',sans-serif;-webkit-font-smoothing:antialiased;transition:background .4s,color .4s}
+body{margin:0;background:var(--pf-bg);color:var(--pf-ink);font-family:'Mona Sans',sans-serif;-webkit-font-smoothing:antialiased;transition:background .4s,color .4s}
 a{color:var(--pf-acc);text-decoration:none}a:hover{color:var(--pf-ink)}
 ::selection{background:var(--pf-acc);color:var(--pf-accInk)}
 @keyframes pf-arc0{from{stroke-dasharray:0.00 238.76}to{stroke-dasharray:59.69 238.76}}@keyframes pf-orb0{from{transform:rotate(0deg)}to{transform:rotate(90deg)}}@keyframes pf-arc1{from{stroke-dasharray:59.69 238.76}to{stroke-dasharray:119.38 238.76}}@keyframes pf-orb1{from{transform:rotate(90deg)}to{transform:rotate(180deg)}}@keyframes pf-arc2{from{stroke-dasharray:119.38 238.76}to{stroke-dasharray:179.07 238.76}}@keyframes pf-orb2{from{transform:rotate(180deg)}to{transform:rotate(270deg)}}@keyframes pf-arc3{from{stroke-dasharray:179.07 238.76}to{stroke-dasharray:238.76 238.76}}@keyframes pf-orb3{from{transform:rotate(270deg)}to{transform:rotate(360deg)}}@keyframes pf-cursor{0%{left:18%;top:92%;opacity:0}10%{opacity:1}25%,34%{left:18%;top:81%;transform:scale(1)}29%{transform:scale(.7)}55%,64%{left:49%;top:81%;transform:scale(1)}59%{transform:scale(.7)}85%,100%{left:80%;top:52%;opacity:1}}@keyframes pf-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}@media (prefers-reduced-motion: reduce){[data-float] *{animation:none!important}}@keyframes pf-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
@@ -41,27 +41,22 @@ a{color:var(--pf-acc);text-decoration:none}a:hover{color:var(--pf-ink)}
 
 <main id="main" tabindex="-1">
 <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
-<section id="home" data-screen-label="Hero" class="hm-hero">
-<div class="hm-top">
-<h1 class="hm-h1">I edit products down to what people need.</h1>
-<div class="hm-intro">
-<p>I'm a senior UI/UX designer for trading, insurance and B2B software. I started in video editing eight years ago, and I still work that way: watch everything, then cut.</p>
-<div class="hm-acts"><a class="hm-btn is-main" href="#projects">See the work</a><a class="hm-btn" href="cv/Shunmugasundaram-M-CV.pdf" download="Shunmugasundaram-M-CV.pdf">Download CV</a></div>
+<section id="home" data-screen-label="Opening"><pf-slices></pf-slices></section>
+<div class="hm-say">
+<p>Eight years of design, from film edits to finished products. Behind the pictures: a trading app, a corporate insurance platform and a stockbroker's website, taken from first flow to final screen.</p>
+<div class="hm-acts"><a href="cv/Shunmugasundaram-M-CV.pdf" download="Shunmugasundaram-M-CV.pdf">Download CV</a><a href="#contact">Get in touch</a></div>
 </div>
-</div>
-<pf-cut-board></pf-cut-board>
-</section>
 </sc-if>
 
 <section id="projects" data-screen-label="Projects" style="max-width:1280px;margin:0 auto;padding:clamp(64px,8vw,112px) clamp(20px,4vw,40px);display:flex;flex-direction:column;gap:40px">
 <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px">
-<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}"><h2 data-reveal style="margin:0;font-family:'Anek Latin',sans-serif;font-weight:650;font-size:clamp(33px,3.9vw,51px);line-height:1.18;letter-spacing:-.01em">{{ worksTitle }}</h2></sc-if>
-<sc-if value="{{ isAll }}" hint-placeholder-val="{{ false }}"><h1 data-reveal style="margin:0;font-family:'Anek Latin',sans-serif;font-weight:650;font-size:clamp(33px,3.9vw,51px);line-height:1.18;letter-spacing:-.01em">{{ worksTitle }}</h1><h2 style="position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Project list</h2></sc-if>
-<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}"><a href="/projects/" style="min-height:44px;padding:0 22px;border-radius:4px;border:1px solid var(--pf-line);background:var(--pf-card);color:var(--pf-ink);font-weight:600;font-size:17px;display:flex;align-items:center;gap:10px;transition:border-color .2s" style-hover="border-color:var(--pf-acc);color:var(--pf-acc)">View all projects<i class="ph ph-arrow-right"></i></a></sc-if>
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}"><h2 data-reveal style="margin:0;font-family:'Mona Sans',sans-serif;font-stretch:112%;font-weight:400;font-size:clamp(33px,3.9vw,51px);line-height:1.18;letter-spacing:-.01em">{{ worksTitle }}</h2></sc-if>
+<sc-if value="{{ isAll }}" hint-placeholder-val="{{ false }}"><h1 data-reveal style="margin:0;font-family:'Mona Sans',sans-serif;font-stretch:112%;font-weight:400;font-size:clamp(33px,3.9vw,51px);line-height:1.18;letter-spacing:-.01em">{{ worksTitle }}</h1><h2 style="position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Project list</h2></sc-if>
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}"><a href="/projects/" style="min-height:44px;padding:0 22px;border-radius:0;border:1px solid var(--pf-line);background:var(--pf-card);color:var(--pf-ink);font-weight:600;font-size:17px;display:flex;align-items:center;gap:10px;transition:border-color .2s" style-hover="border-color:var(--pf-acc);color:var(--pf-acc)">View all projects<i class="ph ph-arrow-right"></i></a></sc-if>
 <sc-if value="{{ isAll }}" hint-placeholder-val="{{ false }}">
-<div role="group" aria-label="Filter projects" class="pf-filters" style="display:flex;flex-wrap:nowrap;gap:6px;padding:5px;border:1px solid var(--pf-line);border-radius:4px;background:var(--pf-card);max-width:100%;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch">
+<div role="group" aria-label="Filter projects" class="pf-filters" style="display:flex;flex-wrap:nowrap;gap:6px;padding:5px;border:1px solid var(--pf-line);border-radius:0;background:var(--pf-card);max-width:100%;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch">
 <sc-for list="{{ filters }}" as="f" hint-placeholder-count="4">
-<button type="button" aria-pressed="{{ f.on }}" onClick="{{ f.pick }}" style="min-height:44px;padding:0 18px;border:0;border-radius:4px;background:{{ f.bg }};color:{{ f.fg }};font:600 16px 'Anek Latin',sans-serif;cursor:pointer;white-space:nowrap;flex:none;transition:background .25s,color .25s">{{ f.label }}</button>
+<button type="button" aria-pressed="{{ f.on }}" onClick="{{ f.pick }}" style="min-height:44px;padding:0 18px;border:0;border-radius:0;background:{{ f.bg }};color:{{ f.fg }};font:600 16px 'Mona Sans',sans-serif;cursor:pointer;white-space:nowrap;flex:none;transition:background .25s,color .25s">{{ f.label }}</button>
 </sc-for>
 </div>
 <p aria-live="polite" style="position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">{{ filterStatus }}</p>
@@ -75,12 +70,16 @@ a{color:var(--pf-acc);text-decoration:none}a:hover{color:var(--pf-ink)}
 <div class="fw-text"><h3>Pocket, a stock and mutual fund app</h3><div><p>New investors meet a mutual fund before their first trade, and F&amp;O stays off until they choose it.</p><p class="fw-meta">App design, brand and design system</p></div></div>
 </a>
 <a class="fw-item fw-b" href="/clear-cover/">
-<div class="fw-shot"><img src="cut/clear-cover-compare.webp" width="1130" height="820" loading="lazy" alt="Clear Cover quote comparison: insurers listed with sum insured, hospitals and yearly price"></div>
+<div class="fw-shot"><img src="covers/clear-cover.webp" width="2000" height="1334" loading="lazy" alt="Clear Cover insurance platform on two laptops in a dark concrete room"></div>
 <div class="fw-text"><h3>Clear Cover, corporate insurance</h3><p>All 16 insurance products share one purchase flow, so a buyer only learns it once.</p><p class="fw-meta">Sole designer, four weeks</p></div>
 </a>
-<a class="fw-item fw-c" href="/pull-logic-website/">
-<div class="fw-shot"><img src="pl/home-hero-after.webp" width="1700" height="1116" loading="lazy" alt="Pull Logic home page after the redesign"></div>
-<div class="fw-text"><h3>Pull Logic, website redesign</h3><p>A supply chain SaaS site rebuilt around what the product does and a clear path to a demo.</p><p class="fw-meta">Website and brand identity</p></div>
+<a class="fw-item fw-c" href="/welocity/">
+<div class="fw-shot"><img src="look/welocity.webp" width="1100" height="1300" loading="lazy" alt="Welocity magazine cover, black with a violet band of light"></div>
+<div class="fw-text"><h3>Welocity, a print magazine</h3><p>Editorial layout, in print and digital, for Wealthy's partner meet for mutual fund leaders.</p><p class="fw-meta">Editorial design</p></div>
+</a>
+<a class="fw-item fw-d" href="/pocket-kyc/">
+<div class="fw-shot"><img src="covers/ats.webp" width="2000" height="1453" loading="lazy" alt="ATS brokerage screens on a phone and tablet, lit in red"></div>
+<div class="fw-text"><h3>ATS account opening</h3><div><p>Opening a trading account took 23 screens. The rebuilt flow takes 10.</p><p class="fw-meta">UX audit and redesign</p></div></div>
 </a>
 </div>
 </sc-if>
@@ -88,23 +87,23 @@ a{color:var(--pf-acc);text-decoration:none}a:hover{color:var(--pf-ink)}
 <sc-if value="{{ showGrid }}" hint-placeholder-val="{{ false }}">
 <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px;grid-auto-flow:dense">
 <sc-for list="{{ projects }}" as="p" hint-placeholder-count="6">
-<a data-reveal href="{{ p.href }}" style="grid-column:{{ p.span }};grid-row:{{ p.span }};display:flex;flex-direction:column;border:1px solid var(--pf-line);border-radius:4px;overflow:hidden;background:var(--pf-card);color:var(--pf-ink);transition:transform .35s cubic-bezier(.16,1,.3,1),border-color .3s,box-shadow .35s" style-hover="transform:translateY(-4px);border-color:var(--pf-acc);box-shadow:0 24px 50px -28px rgba(0,0,0,.5)">
+<a data-reveal href="{{ p.href }}" style="grid-column:{{ p.span }};grid-row:{{ p.span }};display:flex;flex-direction:column;border:1px solid var(--pf-line);border-radius:0;overflow:hidden;background:var(--pf-card);color:var(--pf-ink);transition:transform .35s cubic-bezier(.16,1,.3,1),border-color .3s,box-shadow .35s" style-hover="transform:translateY(-4px);border-color:var(--pf-acc);box-shadow:0 24px 50px -28px rgba(0,0,0,.5)">
 <div style="aspect-ratio:{{ p.ar }};flex:{{ p.fl }};min-height:200px;background:var(--pf-bg2);position:relative;overflow:hidden;border-bottom:1px solid var(--pf-line)">
 <sc-if value="{{ p.img }}" hint-placeholder-val="{{ false }}">
 <img src="{{ p.img }}" alt="{{ p.title }} cover" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:{{ p.pos }};display:block">
 </sc-if>
-<div style="position:absolute;inset:0;display:{{ p.monoDisplay }};place-items:center;background:none"><span style="font-family:'Anek Latin',sans-serif;font-weight:650;font-size:101px;line-height:1.35;color:var(--pf-line);-webkit-text-stroke:1px var(--pf-mute)">{{ p.mono }}</span></div>
+<div style="position:absolute;inset:0;display:{{ p.monoDisplay }};place-items:center;background:none"><span style="font-family:'Mona Sans',sans-serif;font-weight:450;font-size:101px;line-height:1.35;color:var(--pf-line);-webkit-text-stroke:1px var(--pf-mute)">{{ p.mono }}</span></div>
 </div>
 <div style="padding:20px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1">
 <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px">
-<h3 style="margin:0;font-family:'Anek Latin',sans-serif;font-weight:650;font-size:22px;line-height:1.35">{{ p.title }}</h3>
+<h3 style="margin:0;font-family:'Mona Sans',sans-serif;font-weight:600;font-size:22px;line-height:1.35">{{ p.title }}</h3>
 <i class="ph ph-arrow-up-right" style="font-size:18px;color:var(--pf-acc)"></i>
 </div>
 <p style="margin:0;font-size:17px;line-height:1.55;color:var(--pf-mute);text-wrap:pretty">{{ p.desc }}</p>
 <sc-if value="{{ p.hasResult }}" hint-placeholder-val="{{ true }}"><p style="margin:2px 0 0;padding-top:10px;border-top:1px solid var(--pf-line);font-size:16px;line-height:1.5;color:var(--pf-ink);font-weight:500;text-wrap:pretty"><span style="color:var(--pf-acc);font-weight:600">Result · </span>{{ p.result }}</p></sc-if>
 <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px">
 <sc-for list="{{ p.tags }}" as="t" hint-placeholder-count="2">
-<span style="font-size:15px;font-weight:500;padding:6px 12px;border-radius:4px;border:1px solid var(--pf-line);color:var(--pf-mute)">{{ t }}</span>
+<span style="font-size:15px;font-weight:500;padding:6px 12px;border-radius:0;border:1px solid var(--pf-line);color:var(--pf-mute)">{{ t }}</span>
 </sc-for>
 </div>
 </div>
@@ -116,19 +115,19 @@ a{color:var(--pf-acc);text-decoration:none}a:hover{color:var(--pf-ink)}
 <sc-if value="{{ showVideos }}" hint-placeholder-val="{{ true }}">
 <div id="motion" style="display:flex;flex-direction:column;gap:20px;padding-top:24px;scroll-margin-top:90px">
 <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
-<h3 style="margin:0;font-family:'Anek Latin',sans-serif;font-weight:650;font-size:27px;line-height:1.35">Motion & video</h3>
-<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}"><a href="/projects/#motion" style="min-height:44px;padding:0 22px;border-radius:4px;border:1px solid var(--pf-line);background:var(--pf-card);color:var(--pf-ink);font-weight:600;font-size:17px;display:flex;align-items:center;gap:10px;transition:border-color .2s" style-hover="border-color:var(--pf-acc);color:var(--pf-acc)">View all videos<i class="ph ph-arrow-right"></i></a></sc-if>
+<h3 style="margin:0;font-family:'Mona Sans',sans-serif;font-weight:450;font-size:27px;line-height:1.35">Motion & video</h3>
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}"><a href="/projects/#motion" style="min-height:44px;padding:0 22px;border-radius:0;border:1px solid var(--pf-line);background:var(--pf-card);color:var(--pf-ink);font-weight:600;font-size:17px;display:flex;align-items:center;gap:10px;transition:border-color .2s" style-hover="border-color:var(--pf-acc);color:var(--pf-acc)">View all videos<i class="ph ph-arrow-right"></i></a></sc-if>
 </div>
 <div style="display:grid;grid-template-columns:{{ vCols }};grid-auto-flow:{{ vFlow }};grid-auto-columns:minmax(min(84vw,300px),42%);overflow-x:{{ vOv }};scroll-snap-type:x mandatory;scroll-padding:0 2px;padding-bottom:{{ vPad }};gap:20px">
 <sc-for list="{{ videos }}" as="v" hint-placeholder-count="3">
-<button data-reveal onClick="{{ v.open }}" style="scroll-snap-align:start;text-align:left;padding:0;font:inherit;color:var(--pf-ink);cursor:pointer;display:flex;flex-direction:column;border:1px solid var(--pf-line);border-radius:4px;overflow:hidden;background:var(--pf-card);transition:transform .35s cubic-bezier(.16,1,.3,1),border-color .3s" style-hover="transform:translateY(-4px);border-color:var(--pf-acc)">
+<button data-reveal onClick="{{ v.open }}" style="scroll-snap-align:start;text-align:left;padding:0;font:inherit;color:var(--pf-ink);cursor:pointer;display:flex;flex-direction:column;border:1px solid var(--pf-line);border-radius:0;overflow:hidden;background:var(--pf-card);transition:transform .35s cubic-bezier(.16,1,.3,1),border-color .3s" style-hover="transform:translateY(-4px);border-color:var(--pf-acc)">
 <div style="aspect-ratio:16/9;width:100%;position:relative;background:linear-gradient(135deg,var(--pf-bg2),var(--pf-bg));display:grid;place-items:center;border-bottom:1px solid var(--pf-line)">
 <div aria-hidden="true" style="position:absolute;inset:0;background-image:{{ v.thumbBg }};background-size:cover;background-position:center"></div>
 <span style="position:relative;width:64px;height:64px;border-radius:50%;background:var(--pf-acc);color:var(--pf-accInk);display:grid;place-items:center;font-size:26px;box-shadow:0 0 0 1px var(--pf-line)"><i class="ph-fill ph-play"></i></span>
 </div>
 <div style="padding:18px 22px 22px;display:flex;flex-direction:column;gap:6px">
 
-<span style="font-family:'Anek Latin',sans-serif;font-weight:650;font-size:21px">{{ v.title }}</span>
+<span style="font-family:'Mona Sans',sans-serif;font-weight:600;font-size:21px">{{ v.title }}</span>
 </div>
 </button>
 </sc-for>
@@ -138,27 +137,34 @@ a{color:var(--pf-acc);text-decoration:none}a:hover{color:var(--pf-ink)}
 </section>
 
 <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+<section id="photographs" class="hb" data-screen-label="Photographs" aria-labelledby="ph-t">
+<div class="hb-head"><h2 id="ph-t">Photographs</h2><p>Warriors and singers of the Hornbill Festival, Nagaland. The same habit behind the products: watch people closely, then decide what stays in the frame.</p></div>
+<div class="hb-row" tabindex="0" role="group" aria-label="Five photographs from the Hornbill Festival"><img src="look/sumi-naga.webp" width="864" height="1080" loading="lazy" alt="Sumi Naga singer mid-call, red and white woven sash"><img src="look/chakhesang-naga.webp" width="864" height="1080" loading="lazy" alt="Chakhesang Naga performer in a fan headdress"><img src="look/konyak-naga.webp" width="864" height="1080" loading="lazy" alt="Konyak Naga warrior with shield and feathered headgear"><img src="look/phom-naga.webp" width="864" height="1080" loading="lazy" alt="Phom Naga performer raising a spear"><img src="look/rengma-naga.webp" width="864" height="1080" loading="lazy" alt="Rengma Naga performer with spear and round shield"></div>
+</section>
+</sc-if>
+
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
 <section id="clients" data-screen-label="Clients" style="max-width:1280px;margin:0 auto;padding:clamp(48px,6vw,72px) clamp(20px,4vw,40px);border-top:1px solid var(--pf-line)">
 <div style="display:flex;flex-direction:column;gap:24px">
 <div data-reveal style="display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap">
-<span style="font:600 17px/1.2 'Anek Latin',sans-serif;color:var(--pf-mute)">Brands I have worked with</span>
+<span style="font:600 17px/1.2 'Mona Sans',sans-serif;color:var(--pf-mute)">Selected clients and employers</span>
 <span style="font-size:16px;color:var(--pf-mute)">14 brands across fintech, insurance, SaaS, education and media</span>
 </div>
 <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;min-width:0">
-<div style="display:flex;align-items:center;justify-content:flex-start;height:72px;padding:0 24px 0 0;border-radius:4px;box-sizing:border-box;"><span role="img" aria-label="Pocket" style="display:inline-flex;align-items:center;font-family:Archivo,'Anek Latin',sans-serif;font-weight:900;font-stretch:125%;font-size:20px;color:var(--pf-ink);opacity:.8;letter-spacing:-.01em">P<span style="position:relative;display:inline-block;width:.74em;height:.74em;margin:0 .03em;box-sizing:border-box;border:.18em solid currentColor;border-radius:50%"><span style="position:absolute;left:50%;top:50%;width:.2em;height:.2em;border-radius:50%;background:#C8FF00;transform:translate(-50%,-50%)"></span></span>CKET</span></div>
-<div style="display:flex;align-items:center;justify-content:flex-start;height:72px;padding:0 24px 0 0;border-radius:4px;box-sizing:border-box;"><img src="cc/logo-dark.svg" alt="Clear Cover" style="max-height:24px;max-width:100%;width:auto;display:block;filter:{{ logoMono }}"></div>
-<div style="display:flex;align-items:center;justify-content:flex-start;height:72px;padding:0 24px 0 0;border-radius:4px;box-sizing:border-box;"><img src="assets/clients/capital-bridge-color.svg" alt="Capital Bridge" style="max-height:42px;max-width:100%;width:auto;display:block;filter:{{ logoMono }}"></div>
-<div style="display:flex;align-items:center;justify-content:flex-start;height:72px;padding:0 24px 0 0;border-radius:4px;box-sizing:border-box;"><img src="ats/logo.png" alt="ATS Share Brokers" style="max-height:30px;max-width:100%;width:auto;display:block;filter:{{ logoMono }}"></div>
-<div style="display:flex;align-items:center;justify-content:flex-start;height:72px;padding:0 24px 0 0;border-radius:4px;box-sizing:border-box;"><img src="plb/logo-dark.png" alt="Pull Logic" style="max-height:24px;max-width:100%;width:auto;display:block;filter:{{ logoMono }}"></div>
-<div style="display:flex;align-items:center;justify-content:flex-start;height:72px;padding:0 24px 0 0;border-radius:4px;box-sizing:border-box;"><img src="assets/clients/indiafilings.webp" alt="IndiaFilings" style="max-height:40px;max-width:100%;width:auto;display:block;filter:{{ logoMonoOpaque }};mix-blend-mode:{{ logoBlend }}"></div>
-<div style="display:flex;align-items:center;justify-content:flex-start;height:72px;padding:0 24px 0 0;border-radius:4px;box-sizing:border-box;"><img src="assets/clients/ledgers-clean.svg" alt="LEDGERS" style="max-height:22px;max-width:100%;width:auto;display:block;filter:{{ logoMono }}"></div>
-<div style="display:flex;align-items:center;justify-content:flex-start;height:72px;padding:0 24px 0 0;border-radius:4px;box-sizing:border-box;"><img src="assets/clients/cloudkampus.png" alt="CloudKampus" style="max-height:22px;max-width:100%;width:auto;display:block;filter:{{ logoMono }}"></div>
-<div style="display:flex;align-items:center;justify-content:flex-start;height:72px;padding:0 24px 0 0;border-radius:4px;box-sizing:border-box;"><img src="assets/clients/thaagam.avif" alt="Thaagam Foundation" style="max-height:30px;max-width:100%;width:auto;display:block;filter:{{ logoMono }}"></div>
-<div style="display:flex;align-items:center;justify-content:flex-start;height:72px;padding:0 24px 0 0;border-radius:4px;box-sizing:border-box;"><img src="assets/clients/power-central.png" alt="Power Central Church" style="max-height:26px;max-width:100%;width:auto;display:block;filter:{{ logoMono }}"></div>
-<div style="display:flex;align-items:center;justify-content:flex-start;height:72px;padding:0 24px 0 0;border-radius:4px;box-sizing:border-box;"><img src="assets/clients/caddcentre.svg" alt="CADD Centre" style="max-height:30px;max-width:100%;width:auto;display:block;filter:{{ logoMono }}"></div>
-<div style="display:flex;align-items:center;justify-content:flex-start;height:72px;padding:0 24px 0 0;border-radius:4px;box-sizing:border-box;"><img src="assets/clients/wealthy.svg" alt="Wealthy" style="max-height:24px;max-width:100%;width:auto;display:block;filter:{{ logoMono }}"></div>
-<div style="display:flex;align-items:center;justify-content:flex-start;height:72px;padding:0 24px 0 0;border-radius:4px;box-sizing:border-box;"><img src="assets/clients/2gethr.avif" alt="2gethr" style="max-height:28px;max-width:100%;width:auto;display:block;filter:{{ logoMonoOpaque }};mix-blend-mode:{{ logoBlend }}"></div>
-<div style="display:flex;align-items:center;justify-content:flex-start;height:72px;padding:0 24px 0 0;border-radius:4px;box-sizing:border-box;"><img src="assets/clients/hosanna-tv.png" alt="Hosanna TV" style="max-height:26px;max-width:100%;width:auto;display:block;filter:{{ logoMono }}"></div>
+<div style="display:flex;align-items:center;justify-content:flex-start;height:72px;padding:0 24px 0 0;border-radius:0;box-sizing:border-box;"><span role="img" aria-label="Pocket" style="display:inline-flex;align-items:center;font-family:Archivo,'Mona Sans',sans-serif;font-weight:900;font-stretch:125%;font-size:20px;color:var(--pf-ink);opacity:.8;letter-spacing:-.01em">P<span style="position:relative;display:inline-block;width:.74em;height:.74em;margin:0 .03em;box-sizing:border-box;border:.18em solid currentColor;border-radius:50%"><span style="position:absolute;left:50%;top:50%;width:.2em;height:.2em;border-radius:50%;background:#C8FF00;transform:translate(-50%,-50%)"></span></span>CKET</span></div>
+<div style="display:flex;align-items:center;justify-content:flex-start;height:72px;padding:0 24px 0 0;border-radius:0;box-sizing:border-box;"><img src="cc/logo-dark.svg" alt="Clear Cover" style="max-height:24px;max-width:100%;width:auto;display:block;filter:{{ logoMono }}"></div>
+<div style="display:flex;align-items:center;justify-content:flex-start;height:72px;padding:0 24px 0 0;border-radius:0;box-sizing:border-box;"><img src="assets/clients/capital-bridge-color.svg" alt="Capital Bridge" style="max-height:42px;max-width:100%;width:auto;display:block;filter:{{ logoMono }}"></div>
+<div style="display:flex;align-items:center;justify-content:flex-start;height:72px;padding:0 24px 0 0;border-radius:0;box-sizing:border-box;"><img src="ats/logo.png" alt="ATS Share Brokers" style="max-height:30px;max-width:100%;width:auto;display:block;filter:{{ logoMono }}"></div>
+<div style="display:flex;align-items:center;justify-content:flex-start;height:72px;padding:0 24px 0 0;border-radius:0;box-sizing:border-box;"><img src="plb/logo-dark.png" alt="Pull Logic" style="max-height:24px;max-width:100%;width:auto;display:block;filter:{{ logoMono }}"></div>
+<div style="display:flex;align-items:center;justify-content:flex-start;height:72px;padding:0 24px 0 0;border-radius:0;box-sizing:border-box;"><img src="assets/clients/indiafilings.webp" alt="IndiaFilings" style="max-height:40px;max-width:100%;width:auto;display:block;filter:{{ logoMonoOpaque }};mix-blend-mode:{{ logoBlend }}"></div>
+<div style="display:flex;align-items:center;justify-content:flex-start;height:72px;padding:0 24px 0 0;border-radius:0;box-sizing:border-box;"><img src="assets/clients/ledgers-clean.svg" alt="LEDGERS" style="max-height:22px;max-width:100%;width:auto;display:block;filter:{{ logoMono }}"></div>
+<div style="display:flex;align-items:center;justify-content:flex-start;height:72px;padding:0 24px 0 0;border-radius:0;box-sizing:border-box;"><img src="assets/clients/cloudkampus.png" alt="CloudKampus" style="max-height:22px;max-width:100%;width:auto;display:block;filter:{{ logoMono }}"></div>
+<div style="display:flex;align-items:center;justify-content:flex-start;height:72px;padding:0 24px 0 0;border-radius:0;box-sizing:border-box;"><img src="assets/clients/thaagam.avif" alt="Thaagam Foundation" style="max-height:30px;max-width:100%;width:auto;display:block;filter:{{ logoMono }}"></div>
+<div style="display:flex;align-items:center;justify-content:flex-start;height:72px;padding:0 24px 0 0;border-radius:0;box-sizing:border-box;"><img src="assets/clients/power-central.png" alt="Power Central Church" style="max-height:26px;max-width:100%;width:auto;display:block;filter:{{ logoMono }}"></div>
+<div style="display:flex;align-items:center;justify-content:flex-start;height:72px;padding:0 24px 0 0;border-radius:0;box-sizing:border-box;"><img src="assets/clients/caddcentre.svg" alt="CADD Centre" style="max-height:30px;max-width:100%;width:auto;display:block;filter:{{ logoMono }}"></div>
+<div style="display:flex;align-items:center;justify-content:flex-start;height:72px;padding:0 24px 0 0;border-radius:0;box-sizing:border-box;"><img src="assets/clients/wealthy.svg" alt="Wealthy" style="max-height:24px;max-width:100%;width:auto;display:block;filter:{{ logoMono }}"></div>
+<div style="display:flex;align-items:center;justify-content:flex-start;height:72px;padding:0 24px 0 0;border-radius:0;box-sizing:border-box;"><img src="assets/clients/2gethr.avif" alt="2gethr" style="max-height:28px;max-width:100%;width:auto;display:block;filter:{{ logoMonoOpaque }};mix-blend-mode:{{ logoBlend }}"></div>
+<div style="display:flex;align-items:center;justify-content:flex-start;height:72px;padding:0 24px 0 0;border-radius:0;box-sizing:border-box;"><img src="assets/clients/hosanna-tv.png" alt="Hosanna TV" style="max-height:26px;max-width:100%;width:auto;display:block;filter:{{ logoMono }}"></div>
 </div>
 </div>
 </section>
@@ -167,9 +173,9 @@ a{color:var(--pf-acc);text-decoration:none}a:hover{color:var(--pf-ink)}
 <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
 <section id="experience" data-screen-label="Experience" style="max-width:1280px;margin:0 auto;padding:clamp(64px,8vw,112px) clamp(20px,4vw,40px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(32px,5vw,72px);border-top:1px solid var(--pf-line)">
 <div style="display:flex;flex-direction:column;gap:16px;align-self:start;position:sticky;top:100px">
-<h2 data-reveal style="margin:0;font-family:'Anek Latin',sans-serif;font-weight:650;font-size:clamp(33px,3.9vw,51px);line-height:1.18;letter-spacing:-.01em">Experience</h2>
+<h2 data-reveal style="margin:0;font-family:'Mona Sans',sans-serif;font-stretch:112%;font-weight:400;font-size:clamp(33px,3.9vw,51px);line-height:1.18;letter-spacing:-.01em">Experience</h2>
 <p style="margin:0;max-width:36ch;font-size:18px;line-height:1.6;color:var(--pf-mute)">Eight years across fintech, insurance, edtech and supply chain SaaS, from motion and video into end-to-end product design.</p>
-<a href="cv/Shunmugasundaram-M-CV.pdf" download="Shunmugasundaram-M-CV.pdf" style="align-self:flex-start;height:44px;padding:0 18px;border-radius:4px;border:1px solid var(--pf-line);background:var(--pf-card);color:var(--pf-ink);font-size:16px;font-weight:600;display:flex;align-items:center;gap:8px;white-space:nowrap;transition:border-color .2s" style-hover="border-color:var(--pf-acc);color:var(--pf-ink)"><i class="ph ph-file-arrow-down" style="font-size:18px;color:var(--pf-acc)"></i>Download CV</a>
+<a href="cv/Shunmugasundaram-M-CV.pdf" download="Shunmugasundaram-M-CV.pdf" style="align-self:flex-start;height:44px;padding:0 18px;border-radius:0;border:1px solid var(--pf-line);background:var(--pf-card);color:var(--pf-ink);font-size:16px;font-weight:600;display:flex;align-items:center;gap:8px;white-space:nowrap;transition:border-color .2s" style-hover="border-color:var(--pf-acc);color:var(--pf-ink)"><i class="ph ph-file-arrow-down" style="font-size:18px;color:var(--pf-acc)"></i>Download CV</a>
 </div>
 <ol style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;grid-column:{{ span2 }};min-width:0">
 <sc-for list="{{ experience }}" as="e" hint-placeholder-count="5">
@@ -177,10 +183,10 @@ a{color:var(--pf-acc);text-decoration:none}a:hover{color:var(--pf-ink)}
 <button onClick="{{ e.toggle }}" aria-expanded="{{ e.open }}" aria-controls="{{ e.pid }}" style="width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px 32px;padding:24px 0;border:0;background:transparent;color:var(--pf-ink);text-align:left;cursor:pointer;font:inherit" style-hover="color:var(--pf-acc)">
 <span style="flex:0 0 180px;font-size:16px;color:var(--pf-mute);font-variant-numeric:tabular-nums">{{ e.when }}</span>
 <span style="flex:1 1 280px;display:flex;flex-direction:column;gap:2px;min-width:0">
-<span style="font-family:'Anek Latin',sans-serif;font-weight:650;font-size:22px;line-height:1.35">{{ e.role }}</span>
+<span style="font-family:'Mona Sans',sans-serif;font-weight:600;font-size:22px;line-height:1.35">{{ e.role }}</span>
 <span style="font-size:17px;color:var(--pf-acc);font-weight:500">{{ e.org }}</span>
 </span>
-<span aria-hidden="true" style="flex:none;width:44px;height:44px;border-radius:4px;border:1px solid var(--pf-line);display:grid;place-items:center;font-size:18px;color:var(--pf-ink);transform:rotate({{ e.rot }});transition:transform .45s cubic-bezier(.16,1,.3,1),border-color .2s;border-color:{{ e.ring }}"><i class="ph ph-caret-down"></i></span>
+<span aria-hidden="true" style="flex:none;width:44px;height:44px;border-radius:0;border:1px solid var(--pf-line);display:grid;place-items:center;font-size:18px;color:var(--pf-ink);transform:rotate({{ e.rot }});transition:transform .45s cubic-bezier(.16,1,.3,1),border-color .2s;border-color:{{ e.ring }}"><i class="ph ph-caret-down"></i></span>
 </button>
 <div id="{{ e.pid }}" style="display:grid;grid-template-rows:{{ e.rows }};transition:grid-template-rows .5s cubic-bezier(.16,1,.3,1)">
 <div style="overflow:hidden;min-height:0">
@@ -195,22 +201,22 @@ a{color:var(--pf-acc);text-decoration:none}a:hover{color:var(--pf-ink)}
 </section>
 
 <section id="skills" data-screen-label="Skills" style="max-width:1280px;margin:0 auto;padding:clamp(64px,8vw,112px) clamp(20px,4vw,40px);display:flex;flex-direction:column;gap:32px">
-<h2 data-reveal style="margin:0;font-family:'Anek Latin',sans-serif;font-weight:650;font-size:clamp(33px,3.9vw,51px);line-height:1.18;letter-spacing:-.01em">Skills & credentials</h2>
+<h2 data-reveal style="margin:0;font-family:'Mona Sans',sans-serif;font-stretch:112%;font-weight:400;font-size:clamp(33px,3.9vw,51px);line-height:1.18;letter-spacing:-.01em">Skills & credentials</h2>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px;align-items:start">
 <div data-reveal role="group" aria-label="Disciplines" style="display:flex;flex-direction:column;border-top:1px solid var(--pf-line)">
 <sc-for list="{{ discs }}" as="d" hint-placeholder-count="3">
 <div style="border-bottom:1px solid var(--pf-line)">
 <button aria-expanded="{{ d.open }}" onClick="{{ d.pick }}" onMouseEnter="{{ d.pick }}" onFocus="{{ d.pick }}" style="width:100%;display:flex;align-items:center;gap:20px;padding:26px 0;border:0;background:transparent;color:{{ d.fg }};cursor:pointer;text-align:left;font:inherit;transition:color .3s">
-<span style="flex:1;min-width:0;font-family:'Anek Latin',sans-serif;font-weight:650;font-size:clamp(24px,3.1vw,40px);line-height:1.2;letter-spacing:-.01em">{{ d.label }}</span>
+<span style="flex:1;min-width:0;font-family:'Mona Sans',sans-serif;font-stretch:112%;font-weight:400;font-size:clamp(24px,3.1vw,40px);line-height:1.2;letter-spacing:-.01em">{{ d.label }}</span>
 <span style="font-size:16px;color:var(--pf-mute);white-space:nowrap">{{ d.count }}</span>
-<span aria-hidden="true" style="width:44px;height:44px;flex:none;border-radius:4px;border:1px solid {{ d.ring }};display:grid;place-items:center;color:{{ d.fg }};transform:rotate({{ d.rot }});transition:transform .45s cubic-bezier(.16,1,.3,1),border-color .3s"><i class="ph ph-arrow-up-right"></i></span>
+<span aria-hidden="true" style="width:44px;height:44px;flex:none;border-radius:0;border:1px solid {{ d.ring }};display:grid;place-items:center;color:{{ d.fg }};transform:rotate({{ d.rot }});transition:transform .45s cubic-bezier(.16,1,.3,1),border-color .3s"><i class="ph ph-arrow-up-right"></i></span>
 </button>
 <div style="display:grid;grid-template-rows:{{ d.rows }};transition:grid-template-rows .5s cubic-bezier(.16,1,.3,1)">
 <div style="overflow:hidden;min-height:0">
 <div style="display:flex;flex-direction:column;gap:16px;padding:0 0 28px;opacity:{{ d.op }};transform:translateY({{ d.ty }});transition:opacity .4s,transform .5s cubic-bezier(.16,1,.3,1)">
 <p style="margin:0;max-width:52ch;font-size:18px;line-height:1.6;color:var(--pf-mute)">{{ d.sub }}</p>
 <div style="display:flex;flex-wrap:wrap;gap:8px">
-<sc-for list="{{ d.skills }}" as="s" hint-placeholder-count="3"><span style="font-size:16px;font-weight:500;padding:8px 14px;border-radius:4px;border:1px solid var(--pf-line);background:var(--pf-card);color:var(--pf-ink)">{{ s }}</span></sc-for>
+<sc-for list="{{ d.skills }}" as="s" hint-placeholder-count="3"><span style="font-size:16px;font-weight:500;padding:8px 14px;border-radius:0;border:1px solid var(--pf-line);background:var(--pf-card);color:var(--pf-ink)">{{ s }}</span></sc-for>
 </div>
 <a href="/projects/" style="align-self:flex-start;min-height:44px;display:flex;align-items:center;gap:8px;font-size:17px;font-weight:600;color:var(--pf-acc)" style-hover="gap:12px">See the work<i class="ph ph-arrow-right"></i></a>
 </div>
@@ -219,12 +225,12 @@ a{color:var(--pf-acc);text-decoration:none}a:hover{color:var(--pf-ink)}
 </div>
 </sc-for>
 </div>
-<div data-reveal style="padding:28px;border:1px solid var(--pf-line);border-radius:4px;background:var(--pf-card);display:flex;flex-direction:column;gap:20px">
+<div data-reveal style="padding:28px;border:1px solid var(--pf-line);border-radius:0;background:var(--pf-card);display:flex;flex-direction:column;gap:20px">
 <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><span style="font-size:17px;font-weight:600">Toolbox</span><span style="font-size:16px;color:var(--pf-mute)">{{ toolsNote }}</span></div>
 <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:10px">
 <sc-for list="{{ toolsLit }}" as="t" hint-placeholder-count="12">
-<div title="{{ t.name }}" style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 6px 12px;border-radius:4px;border:1px solid {{ t.ring }};background:var(--pf-bg2);opacity:{{ t.op }};transform:scale({{ t.sc }});transition:opacity .4s,transform .4s cubic-bezier(.16,1,.3,1),border-color .4s">
-<span style="width:40px;height:40px;border-radius:4px;display:grid;place-items:center;background:#1C1D22;overflow:hidden"><sc-if value="{{ t.icon }}" hint-placeholder-val="{{ false }}"><img aria-hidden="true" src="{{ t.icon }}" alt="" width="26" height="26" loading="lazy" style="width:26px;height:26px;display:block"></sc-if><sc-if value="{{ t.mono }}" hint-placeholder-val="{{ false }}"><span style="font:700 14px 'Anek Latin',sans-serif;color:{{ t.mc }}">{{ t.mono }}</span></sc-if></span>
+<div title="{{ t.name }}" style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 6px 12px;border-radius:0;border:1px solid {{ t.ring }};background:var(--pf-bg2);opacity:{{ t.op }};transform:scale({{ t.sc }});transition:opacity .4s,transform .4s cubic-bezier(.16,1,.3,1),border-color .4s">
+<span style="width:40px;height:40px;border-radius:0;display:grid;place-items:center;background:#1C1D22;overflow:hidden"><sc-if value="{{ t.icon }}" hint-placeholder-val="{{ false }}"><img aria-hidden="true" src="{{ t.icon }}" alt="" width="26" height="26" loading="lazy" style="width:26px;height:26px;display:block"></sc-if><sc-if value="{{ t.mono }}" hint-placeholder-val="{{ false }}"><span style="font:600 14px 'Mona Sans',sans-serif;color:{{ t.mc }}">{{ t.mono }}</span></sc-if></span>
 <span style="font-size:15px;font-weight:500;text-align:center;line-height:1.3">{{ t.name }}</span>
 </div>
 </sc-for>
@@ -233,8 +239,8 @@ a{color:var(--pf-acc);text-decoration:none}a:hover{color:var(--pf-ink)}
 </div>
 <div data-reveal style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px">
 <sc-for list="{{ creds }}" as="c" hint-placeholder-count="4">
-<div style="display:flex;gap:14px;align-items:flex-start;padding:20px 22px;border:1px solid var(--pf-line);border-radius:4px;background:var(--pf-card)">
-<span style="width:44px;height:44px;flex:none;border-radius:4px;display:grid;place-items:center;background:var(--pf-bg2);color:var(--pf-acc);font-size:22px"><i class="{{ c.icon }}"></i></span>
+<div style="display:flex;gap:14px;align-items:flex-start;padding:20px 22px;border:1px solid var(--pf-line);border-radius:0;background:var(--pf-card)">
+<span style="width:44px;height:44px;flex:none;border-radius:0;display:grid;place-items:center;background:var(--pf-bg2);color:var(--pf-acc);font-size:22px"><i class="{{ c.icon }}"></i></span>
 <span style="display:flex;flex-direction:column;gap:3px;min-width:0"><span style="font-weight:600;font-size:18px;line-height:1.35">{{ c.title }}</span><span style="font-size:16px;color:var(--pf-mute)">{{ c.org }}</span><span style="font-size:15px;color:var(--pf-mute);font-variant-numeric:tabular-nums">{{ c.when }}</span></span>
 </div>
 </sc-for>
@@ -242,44 +248,44 @@ a{color:var(--pf-acc);text-decoration:none}a:hover{color:var(--pf-ink)}
 </section>
 
 <section id="about" data-screen-label="About" style="max-width:1280px;margin:0 auto;padding:clamp(64px,8vw,112px) clamp(20px,4vw,40px);border-top:1px solid var(--pf-line);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(32px,5vw,72px)">
-<h2 data-reveal style="margin:0;font-family:'Anek Latin',sans-serif;font-weight:650;font-size:clamp(27px,3.4vw,43px);line-height:1.4;letter-spacing:0;text-wrap:balance">Design should be simple, communication should be clear, and complex problems should become <span style="color:var(--pf-acc)">practical experiences.</span></h2>
+<h2 data-reveal style="margin:0;font-family:'Mona Sans',sans-serif;font-stretch:112%;font-weight:400;font-size:clamp(27px,3.4vw,43px);line-height:1.4;letter-spacing:0;text-wrap:balance">Design should be simple, communication should be clear, and complex problems should become <span style="color:var(--pf-acc)">practical experiences.</span></h2>
 <div data-reveal style="display:flex;flex-direction:column;gap:18px;font-size:19px;line-height:1.7;color:var(--pf-mute);max-width:60ch">
-<p style="margin:0">I'm Shunmugasundaram, a multidisciplinary designer based in Bengaluru. I moved from fire and safety services into design through self-teaching and hands-on work, and have since designed for fintech, B2B, edtech and supply chain SaaS.</p>
-<p style="margin:0">My work spans UI/UX and product design, design systems, motion graphics, video production and marketing design. I work closely with product, engineering, marketing and sales teams so the product and the brand say the same thing.</p>
-<p style="margin:0;color:var(--pf-ink)">I speak Tamil, English, Hindi and Malayalam.</p>
+<p style="margin:0">Shunmugasundaram is a senior UI/UX designer in Bengaluru. The route in was unusual: fire and safety services first, then design, self-taught and learned on the job. Work since then covers fintech, insurance, edtech and supply chain software.</p>
+<p style="margin:0">Product design sits next to motion, film and photography here, so the interface, the launch video and the brand can come from the same desk.</p>
+<p style="margin:0;color:var(--pf-ink)">Tamil, English, Hindi and Malayalam.</p>
 </div>
 </section>
 
 <section id="contact" data-screen-label="Contact" style="max-width:1280px;margin:0 auto;padding:0 clamp(20px,4vw,40px) clamp(64px,8vw,112px)">
-<div data-reveal style="border:1px solid var(--pf-line);border-radius:4px;padding:clamp(28px,5vw,64px);background:var(--pf-card);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(32px,5vw,64px)">
+<div data-reveal style="border:1px solid var(--pf-line);border-radius:0;padding:clamp(28px,5vw,64px);background:var(--pf-card);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(32px,5vw,64px)">
 <div style="display:flex;flex-direction:column;gap:24px">
-<h2 data-reveal style="margin:0;font-family:'Anek Latin',sans-serif;font-weight:650;font-size:clamp(35px,4.8vw,62px);line-height:1.18;letter-spacing:-.01em">Have a product that needs clarity?</h2>
-<p style="margin:0;font-size:19px;line-height:1.6;color:var(--pf-mute);max-width:44ch">Available for full-time senior roles and freelance projects. I reply within two working days.</p>
+<h2 data-reveal style="margin:0;font-family:'Mona Sans',sans-serif;font-stretch:112%;font-weight:400;font-size:clamp(35px,4.8vw,62px);line-height:1.18;letter-spacing:-.01em">Have a product that needs clarity?</h2>
+<p style="margin:0;font-size:19px;line-height:1.6;color:var(--pf-mute);max-width:44ch">Available for full-time senior roles and freelance projects. Replies come within two working days.</p>
 <div style="display:flex;flex-direction:column;gap:12px">
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px">
 <a href="mailto:sundaram6252@gmail.com" style="min-height:44px;display:flex;align-items:center;gap:12px;font-size:18px;font-weight:600;color:var(--pf-ink)" style-hover="color:var(--pf-acc)"><i class="ph ph-envelope-simple" style="color:var(--pf-acc);font-size:22px"></i>sundaram6252@gmail.com</a>
-<button type="button" onClick="{{ copyEmail }}" style="height:44px;padding:0 16px;border-radius:4px;border:1px solid var(--pf-line);background:var(--pf-bg);color:var(--pf-ink);font:600 16px 'Anek Latin',sans-serif;display:flex;align-items:center;gap:8px;cursor:pointer;white-space:nowrap;transition:border-color .2s" style-hover="border-color:var(--pf-acc)"><i class="{{ copyIcon }}" aria-hidden="true" style="font-size:18px"></i><span aria-live="polite">{{ copyLabel }}</span></button>
+<button type="button" onClick="{{ copyEmail }}" style="height:44px;padding:0 16px;border-radius:0;border:1px solid var(--pf-line);background:var(--pf-bg);color:var(--pf-ink);font:600 16px 'Mona Sans',sans-serif;display:flex;align-items:center;gap:8px;cursor:pointer;white-space:nowrap;transition:border-color .2s" style-hover="border-color:var(--pf-acc)"><i class="{{ copyIcon }}" aria-hidden="true" style="font-size:18px"></i><span aria-live="polite">{{ copyLabel }}</span></button>
 </div>
 <a href="tel:+919488380653" style="min-height:44px;display:flex;align-items:center;gap:12px;font-size:18px;font-weight:600;color:var(--pf-ink)" style-hover="color:var(--pf-acc)"><i class="ph ph-phone" style="color:var(--pf-acc);font-size:22px"></i>+91 94883 80653</a>
 </div>
 <div style="display:flex;gap:10px;flex-wrap:wrap">
 <sc-for list="{{ socials }}" as="s" hint-placeholder-count="3">
-<a href="{{ s.href }}" target="_blank" rel="noopener" style="height:44px;padding:0 16px;border-radius:4px;border:1px solid var(--pf-line);display:flex;align-items:center;gap:8px;color:var(--pf-ink);font-size:16px;font-weight:600;background:var(--pf-bg);transition:border-color .2s" style-hover="border-color:var(--pf-acc);color:var(--pf-ink)"><i class="{{ s.icon }}" style="font-size:18px"></i>{{ s.label }}</a>
+<a href="{{ s.href }}" target="_blank" rel="noopener" style="height:44px;padding:0 16px;border-radius:0;border:1px solid var(--pf-line);display:flex;align-items:center;gap:8px;color:var(--pf-ink);font-size:16px;font-weight:600;background:var(--pf-bg);transition:border-color .2s" style-hover="border-color:var(--pf-acc);color:var(--pf-ink)"><i class="{{ s.icon }}" style="font-size:18px"></i>{{ s.label }}</a>
 </sc-for>
 </div>
 </div>
 <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
 <form onSubmit="{{ submit }}" noValidate="{{ true }}" style="display:flex;flex-direction:column;gap:18px">
-<label style="display:flex;flex-direction:column;gap:8px;font-size:16px;font-weight:600">Name<input id="f-name" value="{{ formName }}" onChange="{{ setName }}" autoComplete="name" aria-invalid="{{ nameBad }}" aria-describedby="f-name-err" style="height:50px;padding:0 16px;border-radius:4px;border:1px solid var(--pf-line);background:var(--pf-bg);color:var(--pf-ink);font:400 16px 'Anek Latin',sans-serif;outline:none" style-focus="border-color:var(--pf-acc);box-shadow:0 0 0 3px var(--pf-glow)"><span id="f-name-err" style="font-size:15px;font-weight:500;color:{{ errColor }}">{{ nameErr }}</span></label>
-<label style="display:flex;flex-direction:column;gap:8px;font-size:16px;font-weight:600">Email<input id="f-email" type="email" value="{{ formEmail }}" onChange="{{ setEmail }}" autoComplete="email" aria-invalid="{{ emailBad }}" aria-describedby="f-email-err" style="height:50px;padding:0 16px;border-radius:4px;border:1px solid var(--pf-line);background:var(--pf-bg);color:var(--pf-ink);font:400 16px 'Anek Latin',sans-serif;outline:none" style-focus="border-color:var(--pf-acc);box-shadow:0 0 0 3px var(--pf-glow)"><span id="f-email-err" style="font-size:15px;font-weight:500;color:{{ errColor }}">{{ emailErr }}</span></label>
-<label style="display:flex;flex-direction:column;gap:8px;font-size:16px;font-weight:600">Project or role<textarea id="f-msg" value="{{ formMsg }}" onChange="{{ setMsg }}" rows="5" aria-invalid="{{ msgBad }}" aria-describedby="f-msg-hint f-msg-err" style="padding:14px 16px;border-radius:4px;border:1px solid var(--pf-line);background:var(--pf-bg);color:var(--pf-ink);font:400 16px/1.5 'Anek Latin',sans-serif;outline:none;resize:vertical" style-focus="border-color:var(--pf-acc);box-shadow:0 0 0 3px var(--pf-glow)"></textarea><span id="f-msg-hint" style="font-size:15px;font-weight:400;color:var(--pf-mute)">A sentence or two, at least 10 characters.</span><span id="f-msg-err" style="font-size:15px;font-weight:500;color:{{ errColor }}">{{ msgErr }}</span></label>
+<label style="display:flex;flex-direction:column;gap:8px;font-size:16px;font-weight:600">Name<input id="f-name" value="{{ formName }}" onChange="{{ setName }}" autoComplete="name" aria-invalid="{{ nameBad }}" aria-describedby="f-name-err" style="height:50px;padding:0 16px;border-radius:0;border:1px solid var(--pf-line);background:var(--pf-bg);color:var(--pf-ink);font:400 16px 'Mona Sans',sans-serif;outline:none" style-focus="border-color:var(--pf-acc);box-shadow:0 0 0 3px var(--pf-glow)"><span id="f-name-err" style="font-size:15px;font-weight:500;color:{{ errColor }}">{{ nameErr }}</span></label>
+<label style="display:flex;flex-direction:column;gap:8px;font-size:16px;font-weight:600">Email<input id="f-email" type="email" value="{{ formEmail }}" onChange="{{ setEmail }}" autoComplete="email" aria-invalid="{{ emailBad }}" aria-describedby="f-email-err" style="height:50px;padding:0 16px;border-radius:0;border:1px solid var(--pf-line);background:var(--pf-bg);color:var(--pf-ink);font:400 16px 'Mona Sans',sans-serif;outline:none" style-focus="border-color:var(--pf-acc);box-shadow:0 0 0 3px var(--pf-glow)"><span id="f-email-err" style="font-size:15px;font-weight:500;color:{{ errColor }}">{{ emailErr }}</span></label>
+<label style="display:flex;flex-direction:column;gap:8px;font-size:16px;font-weight:600">Project or role<textarea id="f-msg" value="{{ formMsg }}" onChange="{{ setMsg }}" rows="5" aria-invalid="{{ msgBad }}" aria-describedby="f-msg-hint f-msg-err" style="padding:14px 16px;border-radius:0;border:1px solid var(--pf-line);background:var(--pf-bg);color:var(--pf-ink);font:400 16px/1.5 'Mona Sans',sans-serif;outline:none;resize:vertical" style-focus="border-color:var(--pf-acc);box-shadow:0 0 0 3px var(--pf-glow)"></textarea><span id="f-msg-hint" style="font-size:15px;font-weight:400;color:var(--pf-mute)">A sentence or two, at least 10 characters.</span><span id="f-msg-err" style="font-size:15px;font-weight:500;color:{{ errColor }}">{{ msgErr }}</span></label>
 <sc-if value="{{ hasErr }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin:0;font-size:16px;color:{{ errColor }}">{{ formErr }}</p></sc-if>
-<button type="submit" style="align-self:flex-start;height:52px;padding:0 28px;border:0;border-radius:4px;background:var(--pf-acc);color:var(--pf-accInk);font:600 17px 'Anek Latin',sans-serif;cursor:pointer;display:flex;align-items:center;gap:10px;transition:transform .15s" style-active="transform:scale(.98)">Write email<i class="ph ph-envelope-simple"></i></button>
+<button type="submit" style="align-self:flex-start;height:52px;padding:0 28px;border:0;border-radius:0;background:var(--pf-acc);color:var(--pf-accInk);font:600 17px 'Mona Sans',sans-serif;cursor:pointer;display:flex;align-items:center;gap:10px;transition:transform .15s" style-active="transform:scale(.98)">Write email<i class="ph ph-envelope-simple"></i></button>
 <p style="margin:-6px 0 0;font-size:16px;color:var(--pf-mute)">Opens your email app with this message filled in. Use webmail? Write to <a href="mailto:sundaram6252@gmail.com" style="text-decoration:underline">sundaram6252@gmail.com</a>.</p>
 </form>
 </sc-if>
 <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
-<div style="display:flex;flex-direction:column;gap:12px;justify-content:center"><i class="ph ph-check-circle" style="font-size:40px;color:var(--pf-acc)"></i><span style="font-family:'Anek Latin',sans-serif;font-weight:650;font-size:27px">Your email app should now be open.</span><span style="color:var(--pf-mute);font-size:18px">Press send there to reach me. If nothing opened, write to <a href="mailto:sundaram6252@gmail.com">sundaram6252@gmail.com</a>.</span></div>
+<div style="display:flex;flex-direction:column;gap:12px;justify-content:center"><i class="ph ph-check-circle" style="font-size:40px;color:var(--pf-acc)"></i><span style="font-family:'Mona Sans',sans-serif;font-weight:450;font-size:27px">Your email app should now be open.</span><span style="color:var(--pf-mute);font-size:18px">Press send there to deliver the message. If nothing opened, write to <a href="mailto:sundaram6252@gmail.com">sundaram6252@gmail.com</a>.</span></div>
 </sc-if>
 </div>
 </section>
@@ -291,8 +297,8 @@ a{color:var(--pf-acc);text-decoration:none}a:hover{color:var(--pf-ink)}
 <sc-if value="{{ videoOpen }}" hint-placeholder-val="{{ false }}">
 <div onClick="{{ closeVideo }}" style="position:fixed;inset:0;z-index:60;background:rgba(5,6,8,.8);backdrop-filter:blur(10px);display:grid;place-items:center;padding:20px">
 <div role="dialog" aria-modal="true" data-pf-dialog aria-label="{{ videoTitle }}" onClick="{{ stop }}" style="width:min(100%,1000px);display:flex;flex-direction:column;gap:12px;animation:rise .35s cubic-bezier(.16,1,.3,1)">
-<div style="display:flex;justify-content:space-between;align-items:center;color:#F2F4F7"><span style="font-family:'Anek Latin',sans-serif;font-weight:650;font-size:20px">{{ videoTitle }}</span><button id="pf-video-close" onClick="{{ closeVideo }}" aria-label="Close video" style="width:44px;height:44px;border-radius:4px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#F2F4F7;font-size:20px;cursor:pointer;display:grid;place-items:center"><i class="ph ph-x"></i></button></div>
-<div style="aspect-ratio:16/9;border-radius:4px;overflow:hidden;background:#0D0E12;border:1px solid rgba(255,255,255,.12);display:grid;place-items:center">
+<div style="display:flex;justify-content:space-between;align-items:center;color:#F2F4F7"><span style="font-family:'Mona Sans',sans-serif;font-weight:600;font-size:20px">{{ videoTitle }}</span><button id="pf-video-close" onClick="{{ closeVideo }}" aria-label="Close video" style="width:44px;height:44px;border-radius:0;border:1px solid rgba(255,255,255,.2);background:transparent;color:#F2F4F7;font-size:20px;cursor:pointer;display:grid;place-items:center"><i class="ph ph-x"></i></button></div>
+<div style="aspect-ratio:16/9;border-radius:0;overflow:hidden;background:#0D0E12;border:1px solid rgba(255,255,255,.12);display:grid;place-items:center">
 <sc-if value="{{ videoHasId }}" hint-placeholder-val="{{ false }}"><iframe src="{{ videoSrc }}" title="{{ videoTitle }}" allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen="{{ true }}" style="width:100%;height:100%;border:0"></iframe></sc-if>
 <sc-if value="{{ videoMissing }}" hint-placeholder-val="{{ false }}"><span style="color:#A0A6B2;font-size:17px;padding:24px;text-align:center">Add the YouTube video ID in Tweaks → Links → videoIds to play this here.</span></sc-if>
 </div>
@@ -490,11 +496,12 @@ class Component extends DCLogic {
       socials: [
         { label: 'LinkedIn', href: this.props.linkedin || 'https://www.linkedin.com/in/shunmugasundaramm/', icon: 'ph ph-linkedin-logo' },
         { label: 'Behance', href: this.props.behance || 'https://www.behance.net/shunmugsundara1', icon: 'ph ph-behance-logo' },
+        { label: 'Dribbble', href: 'https://dribbble.com/JoshuaSundar', icon: 'ph ph-dribbble-logo' },
         { label: 'YouTube', href: this.props.youtube || 'https://www.youtube.com/@joshuasundar', icon: 'ph ph-youtube-logo' }
       ],
       filters: ['All', 'UI/UX', 'Motion', 'Branding & Marketing'].map(f => ({ label: f, on: f === filter, pick: () => this.setState({ filter: f }), bg: f === filter ? 'var(--pf-ink)' : 'transparent', fg: f === filter ? 'var(--pf-bg)' : 'var(--pf-mute)' })),
       projects, hasProjects: projects.length > 0,
-      showGrid: !isHome && projects.length > 0, showVideos: isHome || filter === 'All' || filter === 'Motion', videos: isHome ? videos.slice(0, 3) : videos, isHome, isAll: !isHome, vCols: isHome ? 'none' : 'repeat(auto-fill,minmax(min(100%,340px),1fr))', vFlow: isHome ? 'column' : 'row', vOv: isHome ? 'auto' : 'visible', vPad: isHome ? '8px' : '0', navCurrent: isHome ? 'Home' : 'Projects', worksTitle: isHome ? 'More work' : 'All projects',
+      showGrid: !isHome && projects.length > 0, showVideos: isHome || filter === 'All' || filter === 'Motion', videos: isHome ? videos.slice(0, 3) : videos, isHome, isAll: !isHome, vCols: isHome ? 'none' : 'repeat(auto-fill,minmax(min(100%,340px),1fr))', vFlow: isHome ? 'column' : 'row', vOv: isHome ? 'auto' : 'visible', vPad: isHome ? '8px' : '0', navCurrent: isHome ? 'Home' : 'Projects', worksTitle: isHome ? 'Selected work' : 'All projects',
       videoOpen: !!v, videoTitle: v ? v.title : '', videoHasId: !!(v && v.id), videoSrc: v && v.id ? `https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0` : '',
       closeVideo: () => this.closeVid(), focusClose: () => { const c = document.getElementById('pf-video-close'); if (c) c.focus(); }, stop: e => e.stopPropagation(), videoMissing: !!(v && !v.id),
       filterStatus: projects.length + (projects.length === 1 ? ' project' : ' projects') + ((isHome || filter === 'All' || filter === 'Motion') ? ' and ' + videos.length + ' videos' : '') + ' shown',

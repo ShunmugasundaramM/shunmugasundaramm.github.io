@@ -104,7 +104,7 @@
       if (document.activeElement !== this.range || Math.abs(this.range.value / 100 - t) > .011) this.range.value = Math.round(t * 100);
       this.range.style.setProperty('--p', t);
       this.range.setAttribute('aria-valuetext', this.left + ' screens');
-      var b = t < .5 ? 'Play the edit' : 'Back to 23 screens';
+      var b = t < .5 ? 'Play the edit' : 'Back to 23';
       if (!this.busy && this.play.textContent !== b) this.play.textContent = b;
       this.label();
     }
@@ -123,7 +123,7 @@
       this.stop(); clearTimeout(this.wait); this.touched = true;
       if (this.reduce) { this.set(to); return; }
       var ms = DURATION * Math.abs(to - from) * (to ? 1 : .45);
-      this.busy = true; this.play.textContent = to ? 'Back to 23 screens' : 'Play the edit';
+      this.busy = true; this.play.textContent = to ? 'Back to 23' : 'Play the edit';
       (function step(now) {
         if (!start) start = now || performance.now();
         var p = ms ? clamp(((now || start) - start) / ms) : 1;
