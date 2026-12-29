@@ -1,3 +1,6 @@
+/* Same tokens as SiteHeader.dc.html, repeated so the cover is styled before the header loads. Change both together. */
+:root{--display:'Mona Sans',sans-serif;--dw:300;--ds:118%;--pf-bg:#FFFFFF;--pf-bg2:#F2F2F2;--pf-card:#FFFFFF;--pf-line:rgba(11,11,12,.16);--pf-ink:#0B0B0C;--pf-mute:#55565A;--pf-acc:#0B0B0C;--pf-accInk:#FFFFFF;--pf-hi:currentColor;--pf-glow:transparent}
+html[data-theme="dark"]{--pf-bg:#0B0B0C;--pf-bg2:#1C1C1E;--pf-card:#0B0B0C;--pf-line:rgba(255,255,255,.2);--pf-ink:#FFFFFF;--pf-mute:#B4B4B8;--pf-acc:#FFFFFF;--pf-accInk:#0B0B0C}
 /* Home page. The interface is black and white; the cover bars use the sky, mist and tea hills from the portrait's own background. */
 .cv{box-sizing:border-box;max-width:1360px;min-height:min(calc(100svh - 69px),1000px);margin:0 auto;padding:0 clamp(20px,4vw,40px);display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:0 clamp(32px,5vw,88px)}
 .cv-say{align-self:center;padding:48px 0}
