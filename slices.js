@@ -47,4 +47,19 @@
     }
   }
   customElements.define('pf-slices', Slices);
+
+  // <pf-me>: the portrait standing in front of the same seven project colours.
+  var REST = [52, 86, 74, 68, 82, 94, 60], HOVER = [78, 70, 90, 80, 70, 76, 88];
+  customElements.define('pf-me', class extends HTMLElement {
+    connectedCallback() {
+      if (this.ready) return;
+      this.ready = true;
+      var self = this, bars = document.createElement('div');
+      bars.className = 'me-bars';
+      bars.setAttribute('aria-hidden', 'true');
+      bars.innerHTML = WORK.map(function (w, i) { return '<i style="--i:' + i + ';--c:' + w[4] + ';--h:' + REST[i] + '%;--k:' + HOVER[i] + '%"></i>'; }).join('');
+      this.insertBefore(bars, this.firstChild);
+      new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { self.classList.add('is-in'); o.disconnect(); } }, { threshold: 0.25 }).observe(this);
+    }
+  });
 })();
