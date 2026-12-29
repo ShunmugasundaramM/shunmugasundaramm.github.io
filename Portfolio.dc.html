@@ -20,7 +20,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..800&display=swap" rel="stylesheet">
 <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
 <link rel="stylesheet" href="home.css">
-<script src="slices.js"></script>
 <script src="pf-data.js"></script>
 <style>@keyframes pf-up{from{transform:translateY(0)}to{transform:translateY(-50%)}}@keyframes pf-down{from{transform:translateY(-50%)}to{transform:translateY(0)}}@media (prefers-reduced-motion: reduce){[data-wall] *{animation:none!important}}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
@@ -41,11 +40,18 @@ a{color:var(--pf-acc);text-decoration:none}a:hover{color:var(--pf-ink)}
 
 <main id="main" tabindex="-1">
 <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
-<section id="home" data-screen-label="Opening"><pf-slices></pf-slices></section>
-<div class="hm-say">
-<p>Eight years of design. A trading app, a corporate insurance platform and a stockbroker's website, taken from first flow to final screen.</p>
+<section id="home" class="cv" data-screen-label="Opening">
+<div class="cv-say">
+<h1>Worth a second look.</h1>
+<p class="cv-who">Shunmugasundaram<br>Senior UI/UX designer, Bengaluru</p>
+<p class="cv-about">Eight years of design. A trading app, a corporate insurance platform and a stockbroker's website, taken from first flow to final screen.</p>
 <div class="hm-acts"><a href="cv/Shunmugasundaram-M-CV.pdf" download="Shunmugasundaram-M-CV.pdf">Download CV</a><a href="#contact">Get in touch</a></div>
 </div>
+<div class="cv-stage">
+<nav class="cv-bars" aria-label="Projects"><a href="/pocket-prototype/" style="--h:58%;--g:#E4E4E7;--c:#CDD6A6;--i:0"><span>Pocket</span></a><a href="/leadsquared/" style="--h:76%;--g:#D6D6DA;--c:#B5C6E0;--i:1"><span>LeadSquared</span></a><a href="/pull-logic-website/" style="--h:100%;--g:#C5C5CA;--c:#B4BACB;--i:2"><span>Pull Logic</span></a><a href="/ats/" style="--h:92%;--g:#B8B8BE;--c:#D9B7B2;--i:3"><span>ATS</span></a><a href="/clear-cover/" style="--h:100%;--g:#C9C9CE;--c:#B2CDBC;--i:4"><span>Clear Cover</span></a><a href="/welocity/" style="--h:70%;--g:#D8D8DC;--c:#C1BADA;--i:5"><span>Welocity</span></a><a href="/capital-bridge/" style="--h:52%;--g:#E6E6E9;--c:#B0D0D7;--i:6"><span>Capital Bridge</span></a></nav>
+<img class="cv-me" src="look/portrait.webp" width="780" height="1650" alt="Shunmugasundaram, hands in pockets, smiling at the camera">
+</div>
+</section>
 </sc-if>
 
 <section id="projects" data-screen-label="Projects" style="max-width:1280px;margin:0 auto;padding:clamp(64px,8vw,112px) clamp(20px,4vw,40px);display:flex;flex-direction:column;gap:40px">
@@ -65,16 +71,20 @@ a{color:var(--pf-acc);text-decoration:none}a:hover{color:var(--pf-ink)}
 
 <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
 <div class="fw">
-<a class="fw-item fw-a" href="/pocket-app/">
-<div class="fw-shot"><img src="cut/pocket-option-chain.webp" width="560" height="1214" loading="lazy" alt="Pocket option chain for NIFTY with strikes, prices and open interest"><img src="cut/pocket-stock-overview.webp" width="560" height="1214" loading="lazy" alt="Pocket stock page for Reliance Industries with a price chart and Buy and Sell"><img src="cut/pocket-portfolio.webp" width="560" height="1214" loading="lazy" alt="Pocket portfolio with six holdings and overall return"><img src="cut/pocket-home.webp" width="560" height="1214" loading="lazy" alt="Pocket home screen with portfolio value and product shortcuts"></div>
-<div class="fw-text"><h3>Pocket, a stock and mutual fund app</h3><div><p>New investors meet a mutual fund before their first trade, and F&amp;O stays off until they choose it.</p><p class="fw-meta">App design, brand and design system</p></div></div>
+<div class="fw-item fw-a">
+<a class="fw-main" href="/pocket-prototype/">
+<div class="fw-shot"><picture><source media="(max-width:760px)" srcset="covers/pocket-tall.webp"><img src="covers/pocket-wide.webp" width="2400" height="1200" loading="lazy" alt="Pocket home screen on a phone beside the words Made to be tapped, with the mutual funds screen behind it"></picture></div>
+<h3>Pocket, prototype and walkthrough</h3>
 </a>
+<div><p>A stock and mutual fund app for new investors, designed end to end and built as a prototype on live NSE prices.</p>
+<div class="hm-acts"><a href="/pocket-prototype/">See the prototype</a><a href="/pocket-app/">Read the case study</a></div></div>
+</div>
 <a class="fw-item fw-b" href="/pull-logic-website/">
 <div class="fw-shot"><img src="pl/home-hero-after.webp" width="1700" height="1116" loading="lazy" alt="Pull Logic home page after the redesign"></div>
 <div class="fw-text"><h3>Pull Logic, website redesign</h3><p>A supply chain software site rebuilt around what the product does and a clear path to a demo.</p><p class="fw-meta">Website and brand identity</p></div>
 </a>
 <a class="fw-item fw-c" href="/leadsquared/">
-<div class="fw-shot fw-blue"><img src="look/s-leadsquared.webp" width="1300" height="1430" loading="lazy" alt="LeadSquared landing page on a phone, with a Book a Demo button"></div>
+<div class="fw-shot"><img src="covers/leadsquared-tall.webp" width="1400" height="1750" loading="lazy" alt="LeadSquared landing page on desktop and phone, with illustrated doctors and a Book a Demo button"></div>
 <div class="fw-text"><h3>LeadSquared, landing page</h3><p>A healthcare CRM page for hospitals and clinics, built to turn a careful first visit into a booked demo.</p><p class="fw-meta">Concept, interview assignment</p></div>
 </a>
 <a class="fw-item fw-b" href="/clear-cover/">
@@ -91,7 +101,8 @@ a{color:var(--pf-acc);text-decoration:none}a:hover{color:var(--pf-ink)}
 <sc-if value="{{ showGrid }}" hint-placeholder-val="{{ false }}">
 <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px;grid-auto-flow:dense">
 <sc-for list="{{ projects }}" as="p" hint-placeholder-count="6">
-<a data-reveal href="{{ p.href }}" style="grid-column:{{ p.span }};grid-row:{{ p.span }};display:flex;flex-direction:column;border:1px solid var(--pf-line);border-radius:0;overflow:hidden;background:var(--pf-card);color:var(--pf-ink);transition:transform .35s cubic-bezier(.16,1,.3,1),border-color .3s,box-shadow .35s" style-hover="transform:translateY(-4px);border-color:var(--pf-acc);box-shadow:0 24px 50px -28px rgba(0,0,0,.5)">
+<div data-reveal style="grid-column:{{ p.span }};grid-row:{{ p.span }};display:flex;flex-direction:column;border:1px solid var(--pf-line);background:var(--pf-card);transition:transform .35s cubic-bezier(.16,1,.3,1),border-color .3s,box-shadow .35s" style-hover="transform:translateY(-4px);border-color:var(--pf-acc);box-shadow:0 24px 50px -28px rgba(0,0,0,.5)">
+<a href="{{ p.href }}" style="flex:1;display:flex;flex-direction:column;overflow:hidden;color:var(--pf-ink)">
 <div style="aspect-ratio:{{ p.ar }};flex:{{ p.fl }};min-height:200px;background:var(--pf-bg2);position:relative;overflow:hidden;border-bottom:1px solid var(--pf-line)">
 <sc-if value="{{ p.img }}" hint-placeholder-val="{{ false }}">
 <img src="{{ p.img }}" alt="{{ p.title }} cover" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:{{ p.pos }};display:block">
@@ -112,6 +123,8 @@ a{color:var(--pf-acc);text-decoration:none}a:hover{color:var(--pf-ink)}
 </div>
 </div>
 </a>
+<sc-if value="{{ p.more }}" hint-placeholder-val="{{ false }}"><a href="{{ p.more }}" style="min-height:52px;padding:0 22px;border-top:1px solid var(--pf-line);display:flex;align-items:center;font-size:17px;font-weight:600;color:var(--pf-ink);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px">Read the full case study</a></sc-if>
+</div>
 </sc-for>
 </div>
 </sc-if>
@@ -390,7 +403,7 @@ class Component extends DCLogic {
     });
     if (false) { this.fetchedMeta = true; this.loadMeta(videos.map(v => v.id).filter(Boolean)); }
     const isHome = this.props.mode !== 'projects';
-    const projects = (D.projects || []).filter(p => filter === 'All' || p.cat === filter).map((p, i) => { const big = false; return { ...p, hasResult: !!p.result, pos: p.pos || 'top', monoDisplay: p.img ? 'none' : 'grid', span: big ? 'span 2' : 'auto', ar: big ? 'auto' : '16/10', fl: big ? '1' : 'none' }; });
+    const projects = (D.projects || []).filter(p => p.grid !== false).filter(p => filter === 'All' || p.cat === filter).map((p, i) => { const big = false; return { ...p, hasResult: !!p.result, pos: p.pos || 'top', monoDisplay: p.img ? 'none' : 'grid', span: big ? 'span 2' : 'auto', ar: big ? 'auto' : '16/10', fl: big ? '1' : 'none' }; });
     const set = (k) => (e) => this.setState(s => { const fieldErr = { ...(s.fieldErr || {}) }; delete fieldErr[k]; const left = Object.keys(fieldErr).length; return { form: { ...s.form, [k]: e.target.value }, fieldErr, err: !s.err || !left ? '' : left === 1 ? 'One field needs attention.' : left + ' fields need attention.' }; });
     const fe = this.state.fieldErr || {};
     const v = this.state.video;
@@ -413,7 +426,7 @@ class Component extends DCLogic {
     const nx = k => reel[(ri + k) % (n || 1)] || {};
     const showSide = (this.state.w || 1280) >= 760 && n > 2;
     const DISC = [
-      { label: 'Product & UX design', sub: 'Research, flows and design systems for fintech, insurance and enterprise SaaS products.', skills: ['Design Systems','Product Strategy','UX Research','Wireframing','Prototyping'], tools: ['Figma','Adobe XD','Figma Make','Claude','Canva'], count: (D.projects || []).filter(x => x.cat === 'UI/UX').length + ' projects' },
+      { label: 'Product & UX design', sub: 'Research, flows and design systems for fintech, insurance and enterprise SaaS products.', skills: ['Design Systems','Product Strategy','UX Research','Wireframing','Prototyping'], tools: ['Figma','Adobe XD','Figma Make','Claude','Canva'], count: (D.projects || []).filter(x => x.grid !== false && x.cat === 'UI/UX').length + ' projects' },
       { label: 'Brand & visual design', sub: 'Identity systems, marketing collateral, exhibition and editorial design.', skills: ['Visual Design','Photography','Storyboarding'], tools: ['Illustrator','Photoshop','Lightroom','Canva','Figma'], count: (D.projects || []).filter(x => x.cat !== 'UI/UX').length + ' projects' },
       { label: 'Motion & video', sub: 'Product explainers, brand reveals and event films, from script to final edit.', skills: ['Motion Graphics','Video Production','Storyboarding'], tools: ['After Effects','Premiere','ElevenLabs','Runway'], count: (D.videos || []).length + ' videos' }
     ];
